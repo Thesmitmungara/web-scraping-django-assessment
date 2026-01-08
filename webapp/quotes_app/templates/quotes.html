@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scraped Quotes</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: #444;
+        }
+
+        .tags {
+            color: #555;
+            font-size: 14px;
+        }
+
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quotes Scraped from Website</h1>
+
+    <table>
+        <tr>
+            <th>Quote</th>
+            <th>Author</th>
+            <th>Tags</th>
+            <th>Author Profile</th>
+        </tr>
+
+        {% for q in quotes %}
+        <tr>
+            <td class="quote-text">{{ q.quote }}</td>
+            <td>{{ q.author }}</td>
+            <td class="tags">{{ q.tags }}</td>
+            <td>
+                <a href="{{ q.author_profile }}" target="_blank">
+                    View Profile
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <footer>
+        Web Scraping Assignment – Django & SQLite
+        By Mungara Smit
+    </footer>
+</div>
+
+</body>
+</html>
